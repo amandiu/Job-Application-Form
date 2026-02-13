@@ -1,0 +1,367 @@
+:root {
+  --primary: #1e40af;
+  --bg: #f4f6fb;
+  --border: #d1d5db;
+  --text: #0f172a;
+  --muted: #64748b;
+  --card: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  padding: 24px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.08);
+  overflow: hidden;
+}
+
+header {
+  padding: 22px 24px;
+  background: linear-gradient(135deg, var(--primary), #0b3a85);
+  color: white;
+}
+
+header h1 {
+  font-size: 22px;
+}
+
+header small {
+  opacity: .9;
+}
+
+form {
+  padding: 18px 18px 26px;
+}
+
+input[type="radio"][name="step"] {
+  display: none;
+}
+
+/* NAV */
+nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+nav label {
+  text-align: center;
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-weight: 900;
+  color: var(--muted);
+  background: #fff;
+  transition: .2s;
+  user-select: none;
+}
+
+nav label.active {
+  background: rgba(30,64,175,.08);
+  border-color: rgba(30,64,175,.35);
+  color: var(--primary);
+}
+
+/* STEPS */
+.step { display: none; }
+.step.active-step { display: block; }
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+legend {
+  padding: 0 10px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* Full width blocks */
+.grid .full,
+.grid textarea {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 900;
+  color: #111827;
+  display: grid;
+  gap: 8px;
+}
+
+/* input + select + textarea */
+input, select, textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(30,64,175,.6);
+  box-shadow: 0 0 0 4px rgba(30,64,175,.1);
+}
+
+/* Group (radio wrapper) */
+.group {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.group-title {
+  font-weight: 900;
+  color: #111827;
+  font-size: 14px;
+}
+
+
+
+
+/* Radio buttons wrapper */
+.checkboxes label {
+  position: relative;
+  padding: 10px 14px 10px 40px; /* increased left padding for circle */
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  background: #fff;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Outer circle */
+.checkboxes label::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: #fff;
+  box-sizing: border-box;
+}
+
+/* Inner dot */
+.checkboxes input[type="radio"]:checked + label::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+
+
+
+
+
+
+
+/* Radio buttons */
+.checkboxes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.checkboxes input[type="radio"] {
+  display: none;
+}
+
+.checkboxes label {
+  position: relative;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  background: #fff;
+  font-weight: 900;
+  display: inline-block;
+}
+
+/* Outer circle */
+.checkboxes label::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+}
+
+/* Inner dot */
+.checkboxes input[type="radio"]:checked + label::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* ACTIONS */
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 900;
+  transition: .2s;
+}
+
+.nextBtn, .submitBtn {
+  background: var(--primary);
+  color: #fff;
+}
+
+.prevBtn {
+  background: #e5e7eb;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+/* REVIEW */
+.review-box {
+  margin-top: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.review-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.review-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eef2ff;
+  font-size: 14px;
+}
+
+.review-table .k {
+  font-weight: 900;
+  color: var(--primary);
+  width: 35%;
+}
+
+.review-table .v {
+  color: #111827;
+}
+
+.declaration {
+  margin-top: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.agree {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* REQUIRED / OPTIONAL */
+.req {
+  color: #dc2626;
+  font-weight: bolder;
+  margin-bottom: -5px;
+  font-size: small;
+  margin-left: 6px;
+}
+
+.opt {
+  color: #64748b;
+  font-weight: 900;
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 900;
+  min-height: 16px;
+}
+
+input.invalid, select.invalid, textarea.invalid {
+  border-color: rgba(220, 38, 38, 0.7);
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  nav { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  body { padding: 14px; }
+  .grid { grid-template-columns: 1fr; }
+  nav { grid-template-columns: 1fr; }
+}
